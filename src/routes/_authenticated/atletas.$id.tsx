@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useCurrentUser } from "@/lib/use-current-user";
 import { PageHeader } from "@/lib/page-header";
 
 function idade(dob: string | null) {
@@ -25,10 +26,12 @@ export const Route = createFileRoute("/_authenticated/atletas/$id")({
 function AthleteDetail() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
+  const { isAdmin, isStaff, canAccessTeam, loading: userLoading } = useCurrentUser();
   const [athlete, setAthlete] = useState<AthleteData & { teams?: { nome: string } | null } | null>(null);
   const [attendance, setAttendance] = useState<{ status: string }[]>([]);
   const [injuries, setInjuries] = useState<{ id: string; descricao: string; data_inicio: string; data_fim: string | null }[]>([]);
   const [edit, setEdit] = useState(false);
+  const [unauthorized, setUnauthorized] = useState(false);
 
   const load = async () => {
     const { data } = await supabase.from("athletes").select("*, teams(nome)").eq("id", id).maybeSingle();
@@ -44,6 +47,19 @@ function AthleteDetail() {
   useEffect(() => {
     void load();
   }, [id]);
+
+  useEffect(() => {
+    if (!athlete || userLoading) return;
+    if (!isAdmin && !isStaff && !canAccessTeam(athlete.team_id)) {
+      setUnauthorized(true);
+    } else {
+      setUnauthorized(false);
+    }
+  }, [athlete, userLoading, isAdmin, isStaff, canAccessTeam]);
+
+  if (unauthorized) {
+    return <p className="text-muted-foreground">Não tem permissão para ver este atleta.</p>;
+  }
 
   if (!athlete) return <p className="text-muted-foreground">A carregar…</p>;
 

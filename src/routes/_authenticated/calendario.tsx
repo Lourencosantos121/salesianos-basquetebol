@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useCurrentUser } from "@/lib/use-current-user";
 import { PageHeader } from "@/lib/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,16 +27,23 @@ export const Route = createFileRoute("/_authenticated/calendario")({
 type Ev = { id: string; titulo: string; tipo: string; starts_at: string; ends_at: string | null; local: string | null; team_id: string | null; teams: { nome: string } | null };
 
 function Calendario() {
+  const { isAdmin, isStaff, teamIds } = useCurrentUser();
   const [events, setEvents] = useState<Ev[]>([]);
   const [open, setOpen] = useState(false);
   const [teamFilter, setTeamFilter] = useState("todas");
   const teams = useTeams();
+  const allowedTeamIds = isAdmin || isStaff ? undefined : teamIds;
 
   const load = async () => {
-    const { data } = await supabase.from("events").select("id, titulo, tipo, starts_at, ends_at, local, team_id, teams(nome)").order("starts_at");
+    const query = supabase.from("events").select("id, titulo, tipo, starts_at, ends_at, local, team_id, teams(nome)").order("starts_at");
+    const { data } = allowedTeamIds && allowedTeamIds.length > 0
+      ? await query.in("team_id", allowedTeamIds)
+      : isAdmin || isStaff
+        ? await query
+        : { data: [] };
     setEvents((data ?? []) as any);
   };
-  useEffect(() => { void load(); }, []);
+  useEffect(() => { void load(); }, [allowedTeamIds?.join(","), isAdmin, isStaff]);
 
   const grouped = useMemo(() => {
     const filt = events.filter(e => teamFilter === "todas" || e.team_id === teamFilter);
@@ -50,14 +58,26 @@ function Calendario() {
 
   return (
     <div>
-      <PageHeader title="Calendário" description="Treinos, jogos e eventos do clube" actions={<Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> Novo evento</Button>} />
+      <PageHeader
+        title="Calendário"
+        description="Treinos, jogos e eventos do clube"
+        actions={
+          <Button onClick={() => setOpen(true)} disabled={!!allowedTeamIds && allowedTeamIds.length === 0}>
+            <Plus className="h-4 w-4" /> Novo evento
+          </Button>
+        }
+      />
       <Card className="mb-4">
         <CardContent className="p-4">
           <Select value={teamFilter} onValueChange={setTeamFilter}>
             <SelectTrigger className="w-[220px]"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="todas">Todas as equipas</SelectItem>
-              {teams.map(t => <SelectItem key={t.id} value={t.id}>{t.nome}</SelectItem>)}
+              {teams
+                .filter((t) => !allowedTeamIds || allowedTeamIds.includes(t.id))
+                .map((t) => (
+                  <SelectItem key={t.id} value={t.id}>{t.nome}</SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </CardContent>
@@ -92,17 +112,21 @@ function Calendario() {
           </div>
         ))}
       </div>
-      <EventDialog open={open} onOpenChange={setOpen} onSaved={() => { setOpen(false); void load(); }} />
+      <EventDialog open={open} onOpenChange={setOpen} allowedTeamIds={allowedTeamIds} onSaved={() => { setOpen(false); void load(); }} />
     </div>
   );
 }
 
-function EventDialog({ open, onOpenChange, onSaved }: { open: boolean; onOpenChange: (v: boolean) => void; onSaved: () => void }) {
+function EventDialog({ open, onOpenChange, onSaved, allowedTeamIds }: { open: boolean; onOpenChange: (v: boolean) => void; onSaved: () => void; allowedTeamIds?: string[] }) {
   const teams = useTeams();
   const [form, setForm] = useState({ titulo: "", tipo: "treino", team_id: "", starts_at: "", ends_at: "", local: "", descricao: "" });
   useEffect(() => { if (open) setForm({ titulo: "", tipo: "treino", team_id: "", starts_at: "", ends_at: "", local: "", descricao: "" }); }, [open]);
   const save = async () => {
     if (!form.titulo || !form.starts_at) return toast.error("Título e data obrigatórios");
+    if (allowedTeamIds && form.team_id && !allowedTeamIds.includes(form.team_id)) {
+      return toast.error("Não tem permissão para criar eventos para essa equipa.");
+    }
+
     const payload: any = { ...form, team_id: form.team_id || null, ends_at: form.ends_at || null };
     const { error } = await supabase.from("events").insert(payload);
     if (error) return toast.error(error.message);
@@ -130,7 +154,13 @@ function EventDialog({ open, onOpenChange, onSaved }: { open: boolean; onOpenCha
           <div><Label>Equipa</Label>
             <Select value={form.team_id} onValueChange={v => setForm(f => ({ ...f, team_id: v }))}>
               <SelectTrigger><SelectValue placeholder="—" /></SelectTrigger>
-              <SelectContent>{teams.map(t => <SelectItem key={t.id} value={t.id}>{t.nome}</SelectItem>)}</SelectContent>
+              <SelectContent>
+                {teams
+                  .filter((t) => !allowedTeamIds || allowedTeamIds.includes(t.id))
+                  .map((t) => (
+                    <SelectItem key={t.id} value={t.id}>{t.nome}</SelectItem>
+                ))}
+              </SelectContent>
             </Select>
           </div>
           <div className="grid grid-cols-2 gap-3">

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useCurrentUser } from "@/lib/use-current-user";
 import { PageHeader } from "@/lib/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { format, parseISO } from "date-fns";
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/_authenticated/treinos")({
 });
 
 function Treinos() {
+  const { isAdmin, isStaff, teamIds } = useCurrentUser();
   const [rows, setRows] = useState<any[]>([]);
   const [attendance, setAttendance] = useState<Record<string, { total: number; presente: number; lesao: number }>>({});
 
@@ -19,13 +21,19 @@ function Treinos() {
     void (async () => {
       const { data } = await supabase
         .from("training_sessions")
-        .select("id, objetivos, conteudos, observacoes, events:event_id(titulo, starts_at, teams(nome))")
+        .select("id, objetivos, conteudos, observacoes, events:event_id(titulo, starts_at, team_id, teams(nome))")
         .order("events.starts_at", { ascending: false });
       const sessions = (data ?? []) as any[];
-      setRows(sessions);
+      const visible = isAdmin || isStaff
+        ? sessions
+        : sessions.filter((session) => teamIds.includes(session.events?.team_id));
+      setRows(visible);
 
-      const ids = sessions.map((session) => session.id).filter(Boolean);
-      if (ids.length === 0) return;
+      const ids = visible.map((session) => session.id).filter(Boolean);
+      if (ids.length === 0) {
+        setAttendance({});
+        return;
+      }
       const { data: attendanceRows } = await supabase
         .from("attendance")
         .select("training_session_id, status")
@@ -42,7 +50,7 @@ function Treinos() {
       }
       setAttendance(counts);
     })();
-  }, []);
+  }, [isAdmin, isStaff, teamIds.join(",")]);
 
   return (
     <div>

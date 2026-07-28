@@ -33,10 +33,12 @@ function Dashboard() {
   const [injuries, setInjuries] = useState<{ id: string; descricao: string; athletes: { nome_completo: string; teams: { nome: string } | null } | null }[]>([]);
   const [athletesByTeam, setAthletesByTeam] = useState<{ team: string; count: number }[]>([]);
   const [attendanceByTeam, setAttendanceByTeam] = useState<{ team: string; percent: number }[]>([]);
+  const [convocationsCount, setConvocationsCount] = useState(0);
+  const [evaluationsCount, setEvaluationsCount] = useState(0);
 
   useEffect(() => {
     void (async () => {
-      const [{ count: a }, { count: t }, ev, att, inj, athletesData] = await Promise.all([
+      const [{ count: a }, { count: t }, ev, att, inj, athletesData, convCount, evalCount] = await Promise.all([
         supabase.from("athletes").select("*", { count: "exact", head: true }).eq("ativo", true),
         supabase.from("teams").select("*", { count: "exact", head: true }),
         supabase
@@ -59,6 +61,8 @@ function Dashboard() {
           .from("athletes")
           .select("team_id, teams(nome)")
           .eq("ativo", true),
+        supabase.from("game_convocations").select("id", { count: "exact", head: true }),
+        supabase.from("athlete_evaluations").select("id", { count: "exact", head: true }),
       ]);
 
       setAthletes(a ?? 0);
@@ -113,6 +117,8 @@ function Dashboard() {
             percent: data.total ? Math.round((data.presente / data.total) * 100) : 0,
           })),
         );
+        setConvocationsCount(convCount.count ?? 0);
+        setEvaluationsCount(evalCount.count ?? 0);
         const flagged = [...byAth.values()]
           .filter((v) => v.total >= 3 && v.falta / v.total >= 0.3)
           .map((v) => ({ nome: v.nome, taxa: Math.round((v.falta / v.total) * 100) }))
@@ -122,6 +128,8 @@ function Dashboard() {
       } else {
         setAttendance(0);
         setAttendanceByTeam([]);
+        setConvocationsCount(convCount.count ?? 0);
+        setEvaluationsCount(evalCount.count ?? 0);
       }
     })();
   }, []);
@@ -261,6 +269,14 @@ function Dashboard() {
                 <div className="rounded-lg border border-border p-3">
                   <div className="text-xs text-muted-foreground uppercase">Equipas</div>
                   <div className="mt-1 text-2xl font-semibold">{teams}</div>
+                </div>
+                <div className="rounded-lg border border-border p-3">
+                  <div className="text-xs text-muted-foreground uppercase">Convocações</div>
+                  <div className="mt-1 text-2xl font-semibold">{convocationsCount}</div>
+                </div>
+                <div className="rounded-lg border border-border p-3">
+                  <div className="text-xs text-muted-foreground uppercase">Avaliações</div>
+                  <div className="mt-1 text-2xl font-semibold">{evaluationsCount}</div>
                 </div>
               </div>
               <div>

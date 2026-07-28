@@ -10,9 +10,11 @@ export interface CurrentUser {
   teamIds: string[];
   loading: boolean;
   isStaff: boolean;
+  isCoach: boolean;
   isCoordenador: boolean;
   isAdmin: boolean;
   nome: string;
+  canAccessTeam: (teamId?: string | null) => boolean;
   refresh: () => Promise<void>;
 }
 
@@ -56,7 +58,12 @@ export function useCurrentUser(): CurrentUser {
 
   const isAdmin = roles.includes("administrador");
   const isCoordenador = roles.includes("coordenador");
+  const isCoach = roles.includes("treinador");
   const isStaff = isAdmin || isCoordenador || roles.includes("diretor_tecnico");
+  const canAccessTeam = (teamId?: string | null) => {
+    if (!teamId) return false;
+    return isAdmin || isStaff || teamIds.includes(teamId);
+  };
 
-  return { user, roles, teamIds, loading, isStaff, isCoordenador, isAdmin, nome, refresh: load };
+  return { user, roles, teamIds, loading, isStaff, isCoach, isCoordenador, isAdmin, canAccessTeam, nome, refresh: load };
 }

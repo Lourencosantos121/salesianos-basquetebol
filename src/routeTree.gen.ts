@@ -14,7 +14,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAssiduidadeRouteImport } from './routes/_authenticated/assiduidade'
 import { Route as AuthenticatedAtletasRouteImport } from './routes/_authenticated/atletas'
+import { Route as AuthenticatedAvaliacoesRouteImport } from './routes/_authenticated/avaliacoes'
 import { Route as AuthenticatedCalendarioRouteImport } from './routes/_authenticated/calendario'
+import { Route as AuthenticatedConvocacoesRouteImport } from './routes/_authenticated/convocacoes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDocumentosRouteImport } from './routes/_authenticated/documentos'
 import { Route as AuthenticatedEquipasRouteImport } from './routes/_authenticated/equipas'
@@ -52,11 +54,22 @@ const AuthenticatedAtletasRoute = AuthenticatedAtletasRouteImport.update({
   path: '/atletas',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAvaliacoesRoute = AuthenticatedAvaliacoesRouteImport.update({
+  id: '/avaliacoes',
+  path: '/avaliacoes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCalendarioRoute = AuthenticatedCalendarioRouteImport.update({
   id: '/calendario',
   path: '/calendario',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedConvocacoesRoute =
+  AuthenticatedConvocacoesRouteImport.update({
+    id: '/convocacoes',
+    path: '/convocacoes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -120,7 +133,9 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/assiduidade': typeof AuthenticatedAssiduidadeRoute
   '/atletas': typeof AuthenticatedAtletasRouteWithChildren
+  '/avaliacoes': typeof AuthenticatedAvaliacoesRoute
   '/calendario': typeof AuthenticatedCalendarioRoute
+  '/convocacoes': typeof AuthenticatedConvocacoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/documentos': typeof AuthenticatedDocumentosRoute
   '/equipas': typeof AuthenticatedEquipasRouteWithChildren
@@ -138,7 +153,9 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/assiduidade': typeof AuthenticatedAssiduidadeRoute
   '/atletas': typeof AuthenticatedAtletasRouteWithChildren
+  '/avaliacoes': typeof AuthenticatedAvaliacoesRoute
   '/calendario': typeof AuthenticatedCalendarioRoute
+  '/convocacoes': typeof AuthenticatedConvocacoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/documentos': typeof AuthenticatedDocumentosRoute
   '/equipas': typeof AuthenticatedEquipasRouteWithChildren
@@ -158,7 +175,9 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/assiduidade': typeof AuthenticatedAssiduidadeRoute
   '/_authenticated/atletas': typeof AuthenticatedAtletasRouteWithChildren
+  '/_authenticated/avaliacoes': typeof AuthenticatedAvaliacoesRoute
   '/_authenticated/calendario': typeof AuthenticatedCalendarioRoute
+  '/_authenticated/convocacoes': typeof AuthenticatedConvocacoesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/documentos': typeof AuthenticatedDocumentosRoute
   '/_authenticated/equipas': typeof AuthenticatedEquipasRouteWithChildren
@@ -178,7 +197,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/assiduidade'
     | '/atletas'
+    | '/avaliacoes'
     | '/calendario'
+    | '/convocacoes'
     | '/dashboard'
     | '/documentos'
     | '/equipas'
@@ -196,7 +217,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/assiduidade'
     | '/atletas'
+    | '/avaliacoes'
     | '/calendario'
+    | '/convocacoes'
     | '/dashboard'
     | '/documentos'
     | '/equipas'
@@ -215,7 +238,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/assiduidade'
     | '/_authenticated/atletas'
+    | '/_authenticated/avaliacoes'
     | '/_authenticated/calendario'
+    | '/_authenticated/convocacoes'
     | '/_authenticated/dashboard'
     | '/_authenticated/documentos'
     | '/_authenticated/equipas'
@@ -272,11 +297,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAtletasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/avaliacoes': {
+      id: '/_authenticated/avaliacoes'
+      path: '/avaliacoes'
+      fullPath: '/avaliacoes'
+      preLoaderRoute: typeof AuthenticatedAvaliacoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/calendario': {
       id: '/_authenticated/calendario'
       path: '/calendario'
       fullPath: '/calendario'
       preLoaderRoute: typeof AuthenticatedCalendarioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/convocacoes': {
+      id: '/_authenticated/convocacoes'
+      path: '/convocacoes'
+      fullPath: '/convocacoes'
+      preLoaderRoute: typeof AuthenticatedConvocacoesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -384,7 +423,9 @@ const AuthenticatedEquipasRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAssiduidadeRoute: typeof AuthenticatedAssiduidadeRoute
   AuthenticatedAtletasRoute: typeof AuthenticatedAtletasRouteWithChildren
+  AuthenticatedAvaliacoesRoute: typeof AuthenticatedAvaliacoesRoute
   AuthenticatedCalendarioRoute: typeof AuthenticatedCalendarioRoute
+  AuthenticatedConvocacoesRoute: typeof AuthenticatedConvocacoesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDocumentosRoute: typeof AuthenticatedDocumentosRoute
   AuthenticatedEquipasRoute: typeof AuthenticatedEquipasRouteWithChildren
@@ -399,7 +440,9 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAssiduidadeRoute: AuthenticatedAssiduidadeRoute,
   AuthenticatedAtletasRoute: AuthenticatedAtletasRouteWithChildren,
+  AuthenticatedAvaliacoesRoute: AuthenticatedAvaliacoesRoute,
   AuthenticatedCalendarioRoute: AuthenticatedCalendarioRoute,
+  AuthenticatedConvocacoesRoute: AuthenticatedConvocacoesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDocumentosRoute: AuthenticatedDocumentosRoute,
   AuthenticatedEquipasRoute: AuthenticatedEquipasRouteWithChildren,

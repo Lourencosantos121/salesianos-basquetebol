@@ -50,6 +50,7 @@ export function AthleteFormDialog({
   onOpenChange,
   initial,
   onSaved,
+  allowedTeamIds: _allowedTeamIds,
 }: {
   open: boolean;
   onOpenChange: (v: boolean) => void;
@@ -58,19 +59,51 @@ export function AthleteFormDialog({
 }) {
   const teams = useTeams();
   const [form, setForm] = useState<AthleteData>({ nome_completo: "", ativo: true });
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (open) setForm(initial ?? { nome_completo: "", ativo: true });
+    if (open) {
+      setForm(initial ?? { nome_completo: "", ativo: true });
+      setPhotoFile(null);
+    }
   }, [open, initial]);
 
   const set = <K extends keyof AthleteData>(k: K, v: AthleteData[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
+  const uploadPhoto = async (): Promise<string | null> => {
+    if (!photoFile) return form.foto_url ?? null;
+    const fileName = `${form.id ?? crypto.randomUUID()}-${photoFile.name}`;
+    const { data, error } = await supabase.storage
+      .from("athlete-photos")
+      .upload(fileName, photoFile, { upsert: true });
+    if (error) {
+      toast.error("Falha no upload da fotografia", { description: error.message });
+      return null;
+    }
+    const { data: urlData } = supabase.storage.from("athlete-photos").getPublicUrl(fileName);
+    return urlData.publicUrl;
+  };
+
   const save = async () => {
     if (!form.nome_completo.trim()) return toast.error("Nome obrigatório");
+    if (allowedTeamIds && !form.team_id) {
+      return toast.error("Escolhe uma equipa autorizada para este atleta.");
+    }
+    if (allowedTeamIds && form.team_id && !allowedTeamIds.includes(form.team_id)) {
+      setSaving(false);
+      return toast.error("Não tem permissão para atribuir atletas a essa equipa.");
+    }
+
     setSaving(true);
     const payload = { ...form };
+    if (photoFile) {
+      const publicUrl = await uploadPhoto();
+      if (publicUrl) {
+        payload.foto_url = publicUrl;
+      }
+    }
     if (payload.altura_cm === ("" as unknown as number)) payload.altura_cm = null;
     if (payload.peso_kg === ("" as unknown as number)) payload.peso_kg = null;
     if (payload.numero_atleta === ("" as unknown as number)) payload.numero_atleta = null;
@@ -96,9 +129,18 @@ export function AthleteFormDialog({
               onChange={(e) => set("nome_completo", e.target.value)}
             />
           </Field>
-          <Field label="URL da fotografia">
+          <Field label="Fotografia">
+            <Input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setPhotoFile(e.target.files?.[0] ?? null)}
+            />
+            <div className="mt-2 text-xs text-muted-foreground">
+              Se já tiver uma URL, cole aqui em baixo.
+            </div>
             <Input
               value={form.foto_url ?? ""}
+              placeholder="URL da fotografia"
               onChange={(e) => set("foto_url", e.target.value)}
             />
           </Field>
@@ -111,10 +153,12 @@ export function AthleteFormDialog({
                 <SelectValue placeholder="Selecionar" />
               </SelectTrigger>
               <SelectContent>
-                {teams.map((t) => (
-                  <SelectItem key={t.id} value={t.id}>
-                    {t.nome}
-                  </SelectItem>
+                {teams
+                  .filter((t) => !allowedTeamIds || allowedTeamIds.includes(t.id))
+                  .map((t) => (
+                    <SelectItem key={t.id} value={t.id}>
+                      {t.nome}
+                    </SelectItem>
                 ))}
               </SelectContent>
             </Select>

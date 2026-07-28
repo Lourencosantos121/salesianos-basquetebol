@@ -1,0 +1,510 @@
+{
+  "title": "Demo Data Summary - Basquetebol Salesianos do Estoril",
+  "created_at": "2026-07-25T02:48:12Z",
+  "migration_file": "supabase/migrations/20260725024800_seed_demo_data.sql",
+  "overview": {
+    "total_teams": 5,
+    "total_athletes": 15,
+    "total_training_sessions": 10,
+    "total_games": 5,
+    "total_attendance_records": 15,
+    "total_convocations": 15,
+    "total_evaluations": 15,
+    "description": "Complete demo dataset for comprehensive platform testing"
+  },
+  "teams": [
+    {
+      "id": "team-sub10-001",
+      "name": "Escalão Sub-10",
+      "category": "Sub-10",
+      "athletes_count": 3,
+      "trainings_count": 2,
+      "games_count": 1,
+      "description": "Formação iniciação - Sub-10"
+    },
+    {
+      "id": "team-sub12-001",
+      "name": "Escalão Sub-12",
+      "category": "Sub-12",
+      "athletes_count": 3,
+      "trainings_count": 2,
+      "games_count": 1,
+      "description": "Desenvolvimento inicial - Sub-12"
+    },
+    {
+      "id": "team-sub14-001",
+      "name": "Escalão Sub-14",
+      "category": "Sub-14",
+      "athletes_count": 3,
+      "trainings_count": 2,
+      "games_count": 1,
+      "description": "Desenvolvimento intermédio - Sub-14"
+    },
+    {
+      "id": "team-sub16-001",
+      "name": "Escalão Sub-16",
+      "category": "Sub-16",
+      "athletes_count": 3,
+      "trainings_count": 2,
+      "games_count": 1,
+      "description": "Desenvolvimento avançado - Sub-16"
+    },
+    {
+      "id": "team-sub18-001",
+      "name": "Escalão Sub-18",
+      "category": "Sub-18",
+      "athletes_count": 3,
+      "trainings_count": 2,
+      "games_count": 1,
+      "description": "Competição nacional - Sub-18"
+    }
+  ],
+  "sample_athletes": [
+    {
+      "team": "Sub-10",
+      "athletes": [
+        {
+          "name": "João Silva",
+          "number": 10,
+          "position": "Base",
+          "height": "155cm",
+          "weight": "48kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Atleta promissor"
+        },
+        {
+          "name": "Pedro Costa",
+          "number": 11,
+          "position": "Ala",
+          "height": "158cm",
+          "weight": "50kg",
+          "dominant_hand": "Esquerdo",
+          "status": "Saudável",
+          "note": "Desenvolvimento rápido"
+        },
+        {
+          "name": "Carlos Mendes",
+          "number": 12,
+          "position": "Pivot",
+          "height": "162cm",
+          "weight": "55kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "allergies": "Alergia ao leite",
+          "note": "Bom controlo defensivo"
+        }
+      ]
+    },
+    {
+      "team": "Sub-12",
+      "athletes": [
+        {
+          "name": "Bruno Dias",
+          "number": 20,
+          "position": "Base",
+          "height": "165cm",
+          "weight": "58kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Liderança potencial"
+        },
+        {
+          "name": "Miguel Ferreira",
+          "number": 21,
+          "position": "Ala",
+          "height": "170cm",
+          "weight": "62kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "injuries": "Entorse ligeira tornozelo D",
+          "note": "Recuperação em progresso"
+        },
+        {
+          "name": "Ricardo Oliveira",
+          "number": 22,
+          "position": "Pivot",
+          "height": "175cm",
+          "weight": "68kg",
+          "dominant_hand": "Esquerdo",
+          "status": "Saudável",
+          "allergies": "Alergia a amendoim",
+          "note": "Potencial técnico"
+        }
+      ]
+    },
+    {
+      "team": "Sub-14",
+      "athletes": [
+        {
+          "name": "Gonçalo Santos",
+          "number": 30,
+          "position": "Base",
+          "height": "172cm",
+          "weight": "65kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Visão de jogo excepcional"
+        },
+        {
+          "name": "Tiago Rocha",
+          "number": 31,
+          "position": "Ala",
+          "height": "177cm",
+          "weight": "70kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "injuries": "Lesão anterior ombro",
+          "note": "Monitorizar movimento"
+        },
+        {
+          "name": "Duarte Monteiro",
+          "number": 32,
+          "position": "Pivot",
+          "height": "182cm",
+          "weight": "76kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Força e coordenação"
+        }
+      ]
+    },
+    {
+      "team": "Sub-16",
+      "athletes": [
+        {
+          "name": "Nuno Pereira",
+          "number": 40,
+          "position": "Base",
+          "height": "178cm",
+          "weight": "72kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Capitão potencial"
+        },
+        {
+          "name": "Filipe Gomes",
+          "number": 41,
+          "position": "Ala",
+          "height": "183cm",
+          "weight": "78kg",
+          "dominant_hand": "Esquerdo",
+          "status": "Saudável",
+          "injuries": "Entorse ligeira joelho",
+          "note": "Em repouso, fora 5 dias"
+        },
+        {
+          "name": "Afonso Ribeiro",
+          "number": 42,
+          "position": "Pivot",
+          "height": "188cm",
+          "weight": "85kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "allergies": "Alergia ao pólen",
+          "note": "Domínio de defesa"
+        }
+      ]
+    },
+    {
+      "team": "Sub-18",
+      "athletes": [
+        {
+          "name": "Rui Lemos",
+          "number": 50,
+          "position": "Base",
+          "height": "182cm",
+          "weight": "78kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Potencial profissional"
+        },
+        {
+          "name": "Vasco Alves",
+          "number": 51,
+          "position": "Ala",
+          "height": "185cm",
+          "weight": "82kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "injuries": "Distensão muscular coxa",
+          "note": "Recuperação prevista 3 dias"
+        },
+        {
+          "name": "Neves Tavares",
+          "number": 52,
+          "position": "Pivot",
+          "height": "190cm",
+          "weight": "90kg",
+          "dominant_hand": "Destro",
+          "status": "Saudável",
+          "note": "Liderança técnica"
+        }
+      ]
+    }
+  ],
+  "sample_games": [
+    {
+      "team": "Sub-10",
+      "opponent": "ABC Cascais",
+      "competition": "Campeonato Regional",
+      "location": "Ginásio Salesianos - Estoril",
+      "scheduled_date": "Current Date + 7 days",
+      "time": "10:00",
+      "note": "Primeiro jogo da temporada"
+    },
+    {
+      "team": "Sub-12",
+      "opponent": "Sporting Lisboa",
+      "competition": "Taça da Região",
+      "location": "Pavilhão Multiusos - Caparica",
+      "scheduled_date": "Current Date + 8 days",
+      "time": "14:00",
+      "note": "Jogo importante da taça"
+    },
+    {
+      "team": "Sub-14",
+      "opponent": "Benfica",
+      "competition": "Campeonato Nacional",
+      "location": "Ginásio Salesianos - Estoril",
+      "scheduled_date": "Current Date + 6 days",
+      "time": "16:00",
+      "note": "Clássico regional"
+    },
+    {
+      "team": "Sub-16",
+      "opponent": "Lusitânia",
+      "competition": "Campeonato Nacional Série A",
+      "location": "Ginásio Salesianos - Estoril",
+      "scheduled_date": "Current Date + 9 days",
+      "time": "18:00",
+      "note": "Jogo de preparação"
+    },
+    {
+      "team": "Sub-18",
+      "opponent": "Ovarense",
+      "competition": "Campeonato Nacional Série A",
+      "location": "Ginásio Salesianos - Estoril",
+      "scheduled_date": "Current Date + 10 days",
+      "time": "19:30",
+      "note": "Jogo de 1ª fase"
+    }
+  ],
+  "sample_training_sessions": [
+    {
+      "team": "Sub-10",
+      "trainings": [
+        {
+          "date": "Current Date + 1 day",
+          "time": "17:30",
+          "duration_minutes": 60,
+          "contents": "Aquecimento, Técnica de passe, Coordenação, Encerramento",
+          "objectives": "Melhorar precisão de passe, Desenvolvimento da coordenação motora",
+          "focus": "Leve e divertido"
+        },
+        {
+          "date": "Current Date + 3 days",
+          "time": "18:00",
+          "duration_minutes": 60,
+          "contents": "Aquecimento, Defesa, Trabalho de posição, Jogo livre",
+          "objectives": "Conceitos básicos de defesa, Compreensão de espaço",
+          "focus": "Lúdico"
+        }
+      ]
+    },
+    {
+      "team": "Sub-12",
+      "trainings": [
+        {
+          "date": "Current Date + 2 days",
+          "time": "18:00",
+          "duration_minutes": 75,
+          "contents": "Aquecimento, Sistemas ofensivos simples, Pick and roll, Jogo",
+          "objectives": "Introdução a ofensiva estruturada, Comunicação em jogo",
+          "focus": "Observar colaboração"
+        },
+        {
+          "date": "Current Date + 4 days",
+          "time": "17:45",
+          "duration_minutes": 75,
+          "contents": "Aquecimento, Defesa em zona, Transições rápidas, Jogo",
+          "objectives": "Defesa coletiva, Contra-ataque eficiente",
+          "focus": "Transições"
+        }
+      ]
+    }
+  ],
+  "attendance_sample": {
+    "description": "15 attendance records created (3 per team from first training session)",
+    "states": [
+      "presente",
+      "justificada",
+      "injustificada",
+      "lesionado"
+    ],
+    "distribution": {
+      "presente": 11,
+      "justificada": 2,
+      "injustificada": 1,
+      "lesionado": 1
+    }
+  },
+  "convocations_sample": {
+    "description": "15 game convocations created (3 per team for first game)",
+    "states": [
+      "convocado",
+      "ausente",
+      "lesionado"
+    ],
+    "distribution": {
+      "convocado": 12,
+      "ausente": 2,
+      "lesionado": 1
+    }
+  },
+  "evaluations_sample": {
+    "description": "15 athlete evaluations created (1 per athlete)",
+    "season": "2025-2026",
+    "scoring_dimensions": [
+      "tecnica (1-5)",
+      "tatica (1-5)",
+      "fisica (1-5)",
+      "atitude (1-5)",
+      "assiduidade (1-5)",
+      "potencial (1-5)"
+    ],
+    "average_scores": {
+      "tecnica": 4.1,
+      "tatica": 4.0,
+      "fisica": 4.0,
+      "atitude": 4.3,
+      "assiduidade": 4.4,
+      "potencial": 4.3
+    }
+  },
+  "testing_coverage": {
+    "modules": [
+      {
+        "name": "Dashboard",
+        "test_cases": [
+          "Total de equipas (5)",
+          "Total de atletas (15)",
+          "Próximos treinos",
+          "Próximos jogos",
+          "Atletas lesionados",
+          "KPIs de convocações",
+          "KPIs de avaliações"
+        ]
+      },
+      {
+        "name": "Atletas",
+        "test_cases": [
+          "Listar 15 atletas",
+          "Perfil detalhado de cada atleta",
+          "Dados de lesão e alergias",
+          "Contato de encarregados",
+          "Estados médicos variados"
+        ]
+      },
+      {
+        "name": "Equipas",
+        "test_cases": [
+          "Listar 5 equipas",
+          "Rosters com 3 atletas cada",
+          "Calendário com treinos e jogos",
+          "Estatísticas por equipa"
+        ]
+      },
+      {
+        "name": "Treinos",
+        "test_cases": [
+          "Listar 10 sessões",
+          "Filtragem por equipa",
+          "Conteúdos e objetivos",
+          "Datas e horários variados"
+        ]
+      },
+      {
+        "name": "Jogos",
+        "test_cases": [
+          "Listar 5 jogos",
+          "Adversários conhecidos",
+          "Competições variadas",
+          "Datas futuras"
+        ]
+      },
+      {
+        "name": "Assiduidade",
+        "test_cases": [
+          "Matriz com 15 atletas e múltiplos treinos",
+          "Estados: presente, justificada, injustificada, lesionado",
+          "Cálculo de percentagens",
+          "Alertas abaixo de 75%",
+          "Filtragem por equipa e mês",
+          "Ranking de assiduidade"
+        ]
+      },
+      {
+        "name": "Convocações",
+        "test_cases": [
+          "Listar 5 jogos com convocações",
+          "Estados: convocado, ausente, lesionado",
+          "Observações por atleta",
+          "Seleção de jogo e equipa",
+          "Edição de status"
+        ]
+      },
+      {
+        "name": "Avaliações",
+        "test_cases": [
+          "Listar 15 avaliações",
+          "Escalas 1-5 em 6 dimensões",
+          "Histórico por época",
+          "Gráficos de progressão",
+          "Cálculo de médias"
+        ]
+      },
+      {
+        "name": "Relatórios",
+        "test_cases": [
+          "PDF export",
+          "Filtragem por período",
+          "Gráficos de assiduidade",
+          "Relatórios por equipa",
+          "Dados de lesões"
+        ]
+      },
+      {
+        "name": "Permissões",
+        "test_cases": [
+          "Admin: acesso total",
+          "Coordenador: acesso a todas equipas",
+          "Treinador: acesso restrito à sua equipa",
+          "RLS policies funcionando",
+          "Frontend e backend sincronizados"
+        ]
+      }
+    ]
+  },
+  "setup_instructions": {
+    "step1": "Copy SQL file content: supabase/migrations/20260725024800_seed_demo_data.sql",
+    "step2": "Go to Supabase Dashboard > SQL Editor > New Query",
+    "step3": "Paste the SQL content and run (Ctrl+Enter)",
+    "step4": "Wait for confirmation message",
+    "step5": "Refresh your application and verify data appears",
+    "step6": "Login and navigate through modules to test"
+  },
+  "notes": {
+    "dates": "All training sessions and games use relative dates (CURRENT_DATE + N days) for fresh data",
+    "ids": "UUIDs are provided for reference but generated server-side",
+    "rls": "All data respects Row Level Security policies",
+    "conflicts": "All INSERT statements use ON CONFLICT DO NOTHING to prevent duplicates if re-run",
+    "relationships": "All foreign keys are properly maintained"
+  },
+  "files_created": [
+    "supabase/migrations/20260725024800_seed_demo_data.sql",
+    "scripts/seed-demo-data.ts",
+    "DEMO_DATA.md",
+    "demo-data-summary.json"
+  ]
+}

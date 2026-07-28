@@ -41,6 +41,8 @@ const mainItems = [
 ];
 
 const secondary = [
+  { title: "Convocações", url: "/convocacoes", icon: ClipboardList },
+  { title: "Avaliações", url: "/avaliacoes", icon: BarChart3 },
   { title: "Planeamento Técnico", url: "/planeamento", icon: ClipboardList },
   { title: "Área Médica", url: "/medica", icon: HeartPulse },
   { title: "Documentos", url: "/documentos", icon: FileText },

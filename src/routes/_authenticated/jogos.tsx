@@ -28,10 +28,9 @@ function Jogos() {
           resultado_casa,
           resultado_fora,
           events:event_id(titulo, starts_at, teams(nome)),
-          convocations:game_convocations(athletes:athlete_id(nome_completo, numero_atleta, posicao))
+          convocations:game_convocations(athletes:athlete_id(nome_completo, numero_atleta, posicao), status, observacoes)
         `)
-        .order("created_at", { ascending: false });
-      setRows(data ?? []);
+        .order("created_at", { ascending: false });      setRows(data ?? []);
     })();
   }, []);
   return (
@@ -81,9 +80,14 @@ function Jogos() {
                       <div key={index} className="rounded-lg border border-border p-3 text-sm">
                         <div className="font-medium">{conv.athletes?.numero_atleta ? `${conv.athletes.numero_atleta}. ` : ""}{conv.athletes?.nome_completo ?? "—"}</div>
                         <div className="text-muted-foreground text-xs">{conv.athletes?.posicao ?? "—"}</div>
+                        {conv.status && conv.status !== "convocado" ? (
+                          <div className="text-xs text-destructive mt-1">{conv.status}</div>
+                        ) : null}
+                        {conv.observacoes ? (
+                          <div className="text-xs text-muted-foreground mt-1">{conv.observacoes}</div>
+                        ) : null}
                       </div>
-                    ))}
-                  </div>
+                    ))}                  </div>
                 ) : null}
               </CardContent>
             </Card>

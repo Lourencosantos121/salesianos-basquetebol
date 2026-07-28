@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/lib/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/relatorios")({
@@ -69,7 +70,11 @@ function Relatorios() {
 
   return (
     <div>
-      <PageHeader title="Relatórios" description="Relatórios visuais para assiduidade, lesões, jogos, treinos e atletas" />
+      <PageHeader
+        title="Relatórios"
+        description="Relatórios visuais para assiduidade, lesões, jogos, treinos e atletas"
+        actions={<Button onClick={() => window.print()}>Exportar PDF</Button>}
+      />
       <div className="grid gap-4 lg:grid-cols-2 mb-4">
         <Card>
           <CardHeader>

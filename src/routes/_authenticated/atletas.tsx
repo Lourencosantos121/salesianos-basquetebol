@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageHeader } from "@/lib/page-header";
+import { useCurrentUser } from "@/lib/use-current-user";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -56,29 +57,39 @@ function AtletasPage() {
   const [teamFilter, setTeamFilter] = useState<string>("todas");
   const [open, setOpen] = useState(false);
   const teams = useTeams();
+  const { isAdmin, isStaff, teamIds } = useCurrentUser();
 
   const load = async () => {
-    const { data } = await supabase
+    const query = supabase
       .from("athletes")
       .select(
         "id, nome_completo, foto_url, numero_atleta, posicao, data_nascimento, team_id, ativo, teams(nome)",
       )
       .order("nome_completo");
+
+    const { data } = isAdmin || isStaff
+      ? await query
+      : teamIds.length > 0
+        ? await query.in("team_id", teamIds)
+        : { data: [] };
+
     setRows((data ?? []) as unknown as Athlete[]);
   };
 
   useEffect(() => {
     void load();
-  }, []);
+  }, [isAdmin, isStaff, teamIds.join(",")]);
 
   const filtered = useMemo(
     () =>
-      rows.filter(
-        (r) =>
-          (teamFilter === "todas" || r.team_id === teamFilter) &&
-          r.nome_completo.toLowerCase().includes(q.toLowerCase()),
-      ),
-    [rows, q, teamFilter],
+      rows
+        .filter((r) => isAdmin || isStaff || teamIds.includes(r.team_id ?? ""))
+        .filter(
+          (r) =>
+            (teamFilter === "todas" || r.team_id === teamFilter) &&
+            r.nome_completo.toLowerCase().includes(q.toLowerCase()),
+        ),
+    [rows, q, teamFilter, isAdmin, isStaff, teamIds],
   );
 
   return (
@@ -87,9 +98,11 @@ function AtletasPage() {
         title="Atletas"
         description="Consultar, criar e editar atletas do clube."
         actions={
-          <Button onClick={() => setOpen(true)}>
-            <Plus className="h-4 w-4" /> Novo atleta
-          </Button>
+          (isAdmin || isStaff || teamIds.length > 0) ? (
+            <Button onClick={() => setOpen(true)}>
+              <Plus className="h-4 w-4" /> Novo atleta
+            </Button>
+          ) : null
         }
       />
       <Card className="mb-4">
@@ -109,10 +122,12 @@ function AtletasPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="todas">Todas as equipas</SelectItem>
-              {teams.map((t) => (
-                <SelectItem key={t.id} value={t.id}>
-                  {t.nome}
-                </SelectItem>
+              {teams
+                .filter((t) => isAdmin || isStaff || teamIds.includes(t.id))
+                .map((t) => (
+                  <SelectItem key={t.id} value={t.id}>
+                    {t.nome}
+                  </SelectItem>
               ))}
             </SelectContent>
           </Select>
@@ -172,6 +187,7 @@ function AtletasPage() {
       <AthleteFormDialog
         open={open}
         onOpenChange={setOpen}
+        allowedTeamIds={isAdmin || isStaff ? undefined : teamIds}
         onSaved={() => {
           setOpen(false);
           void load();
